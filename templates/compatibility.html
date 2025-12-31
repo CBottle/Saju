@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}궁합 분석 - {{ name }}님의 사주{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto fade-in">
+    <!-- 뒤로가기 -->
+    <div class="mb-6">
+        <a href="/result" class="inline-flex items-center text-purple-600 hover:text-purple-800 transition">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            전체 운세로 돌아가기
+        </a>
+    </div>
+
+    <!-- 궁합 헤더 -->
+    <div class="bg-gradient-to-r from-pink-500 to-red-500 rounded-2xl shadow-2xl p-8 md:p-12 text-white mb-8 text-center">
+        <div class="text-5xl md:text-6xl mb-4">💝</div>
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">
+            {{ name }}님과 잘 맞는 사람은?
+        </h1>
+        <p class="text-lg opacity-90 mb-6">
+            띠, 외모, 성격, 사주까지 완벽 분석!
+        </p>
+
+        <!-- 내 띠 표시 -->
+        <div class="inline-block bg-white bg-opacity-20 backdrop-blur rounded-xl px-8 py-4">
+            <div class="text-sm opacity-80 mb-1">내 띠</div>
+            <div class="text-3xl font-bold">{{ my_zodiac }}띠</div>
+        </div>
+    </div>
+
+    <!-- 최고 궁합 띠 -->
+    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-10 mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6 text-center">
+            ✨ 최고의 궁합 띠
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
+            {% for zodiac in compatible_zodiacs.best %}
+            <div class="bg-gradient-to-br from-pink-400 to-red-400 text-white rounded-xl p-6 text-center card-hover">
+                <div class="text-4xl mb-2">💕</div>
+                <div class="text-2xl font-bold">{{ zodiac }}띠</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if compatible_zodiacs.worst %}
+        <div class="mt-6 p-4 bg-gray-100 rounded-lg">
+            <div class="text-center text-gray-600">
+                <strong>⚠️ 주의:</strong> {{ compatible_zodiacs.worst[0] }}띠와는 상충 관계
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- 상세 궁합 분석 -->
+    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-10 mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6 flex items-center">
+            <span class="mr-3">🔍</span> 상세 궁합 분석
+        </h2>
+        <div class="prose max-w-none text-gray-700 leading-relaxed text-lg whitespace-pre-line">
+{{ analysis }}
+        </div>
+    </div>
+
+    <!-- 실전 조언 -->
+    <div class="bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl shadow-lg p-8 md:p-10 mb-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+            💡 실전 조언
+        </h2>
+        <div class="space-y-4 text-gray-700">
+            <div class="bg-white rounded-lg p-4 shadow">
+                <h3 class="font-bold mb-2 flex items-center">
+                    <span class="text-pink-500 mr-2">👀</span> 첫인상 체크
+                </h3>
+                <p class="text-sm">
+                    위에서 언급된 외모 특징을 가진 사람을 만나면 특별히 주목하세요.
+                    사주적으로 당신과 조화를 이루는 기운을 가지고 있을 가능성이 높습니다.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-lg p-4 shadow">
+                <h3 class="font-bold mb-2 flex items-center">
+                    <span class="text-pink-500 mr-2">💬</span> 대화 중 확인사항
+                </h3>
+                <p class="text-sm">
+                    상대방의 띠와 생년월일을 자연스럽게 물어보세요.
+                    위에서 추천한 띠라면 더 적극적으로 다가가보는 것도 좋습니다.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-lg p-4 shadow">
+                <h3 class="font-bold mb-2 flex items-center">
+                    <span class="text-pink-500 mr-2">🎯</span> 만남의 장소
+                </h3>
+                <p class="text-sm">
+                    분석에서 언급된 시기와 장소를 참고하여
+                    좋은 인연을 만날 확률을 높여보세요.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-lg p-4 shadow">
+                <h3 class="font-bold mb-2 flex items-center">
+                    <span class="text-pink-500 mr-2">❤️</span> 관계 발전
+                </h3>
+                <p class="text-sm">
+                    사주 궁합이 좋아도 서로의 노력이 가장 중요합니다.
+                    상대방을 존중하고 이해하려는 마음을 잊지 마세요.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 다른 카테고리 탐색 -->
+    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-10">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            🎯 다른 운세도 확인해보세요
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+            <a href="/category/health" class="block bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white rounded-xl p-4 card-hover transition">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <span class="text-2xl mr-3">💪</span>
+                        <span class="text-lg font-bold">건강운</span>
+                    </div>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+            </a>
+
+            <a href="/category/career" class="block bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white rounded-xl p-4 card-hover transition">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <span class="text-2xl mr-3">💼</span>
+                        <span class="text-lg font-bold">취업/직업운</span>
+                    </div>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+            </a>
+
+            <a href="/category/love" class="block bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white rounded-xl p-4 card-hover transition">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <span class="text-2xl mr-3">💕</span>
+                        <span class="text-lg font-bold">연애운</span>
+                    </div>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+            </a>
+
+            <a href="/category/marriage" class="block bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-xl p-4 card-hover transition">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <span class="text-2xl mr-3">💒</span>
+                        <span class="text-lg font-bold">결혼운</span>
+                    </div>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

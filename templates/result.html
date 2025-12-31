@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto fade-in">
+    <!-- 사주 정보 헤더 -->
+    <div class="bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl shadow-2xl p-8 md:p-12 text-white mb-8">
+        <h1 class="text-3xl md:text-4xl font-bold mb-4 text-center">
+            {{ name }}님의 사주팔자
+        </h1>
+
+        <!-- 사주팔자 표시 -->
+        <div class="bg-white bg-opacity-10 rounded-xl p-6 mb-6 backdrop-blur">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="saju-pillar bg-white bg-opacity-90 text-purple-900 rounded-lg p-4">
+                    <div class="text-xs opacity-70 mb-1">時柱 (시주)</div>
+                    <div class="text-2xl md:text-3xl font-bold">
+                        {{ saju_data.four_pillars.hour.full }}
+                    </div>
+                </div>
+                <div class="saju-pillar bg-white bg-opacity-90 text-purple-900 rounded-lg p-4">
+                    <div class="text-xs opacity-70 mb-1">日柱 (일주)</div>
+                    <div class="text-2xl md:text-3xl font-bold">
+                        {{ saju_data.four_pillars.day.full }}
+                    </div>
+                </div>
+                <div class="saju-pillar bg-white bg-opacity-90 text-purple-900 rounded-lg p-4">
+                    <div class="text-xs opacity-70 mb-1">月柱 (월주)</div>
+                    <div class="text-2xl md:text-3xl font-bold">
+                        {{ saju_data.four_pillars.month.full }}
+                    </div>
+                </div>
+                <div class="saju-pillar bg-white bg-opacity-90 text-purple-900 rounded-lg p-4">
+                    <div class="text-xs opacity-70 mb-1">年柱 (년주)</div>
+                    <div class="text-2xl md:text-3xl font-bold">
+                        {{ saju_data.four_pillars.year.full }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 기본 정보 -->
+        <div class="grid md:grid-cols-3 gap-4 text-center">
+            <div class="bg-white bg-opacity-10 rounded-lg p-4 backdrop-blur">
+                <div class="text-sm opacity-80">띠</div>
+                <div class="text-xl font-bold">{{ saju_data.zodiac.korean }}띠</div>
+            </div>
+            <div class="bg-white bg-opacity-10 rounded-lg p-4 backdrop-blur">
+                <div class="text-sm opacity-80">일간</div>
+                <div class="text-xl font-bold">{{ saju_data.day_master }}</div>
+            </div>
+            <div class="bg-white bg-opacity-10 rounded-lg p-4 backdrop-blur">
+                <div class="text-sm opacity-80">음양</div>
+                <div class="text-xl font-bold">{{ saju_data.yin_yang.dominant }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 기본 분석 결과 -->
+    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-10 mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6 flex items-center">
+            <span class="mr-3">🔮</span> 전체 운세 분석
+        </h2>
+        <div class="prose max-w-none text-gray-700 leading-relaxed whitespace-pre-line">
+{{ basic_analysis }}
+        </div>
+    </div>
+
+    <!-- 카테고리 선택 -->
+    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-10 mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6 text-center">
+            🎯 더 자세히 알고 싶은 분야를 선택하세요
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+            {% for key, name in categories.items() %}
+            <a href="/category/{{ key }}" class="block bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-xl p-6 card-hover transition">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <span class="text-3xl mr-4">{{ emojis[key] }}</span>
+                        <span class="text-xl font-bold">{{ name }}</span>
+                    </div>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- 궁합 분석 유도 -->
+    <div class="bg-gradient-to-r from-pink-500 to-red-500 rounded-2xl shadow-2xl p-8 md:p-10 text-white text-center">
+        <h2 class="text-2xl md:text-3xl font-bold mb-4">
+            💝 나와 잘 맞는 사람은?
+        </h2>
+        <p class="text-lg mb-6 opacity-90">
+            이상형의 띠, 생김새, 성격, 사주 궁합까지!<br>
+            당신의 완벽한 파트너를 찾아드립니다
+        </p>
+        <a href="/compatibility" class="inline-block bg-white text-pink-600 px-8 py-4 rounded-lg text-lg font-bold hover:bg-opacity-90 transition">
+            궁합 분석 보기 →
+        </a>
+    </div>
+</div>
+{% endblock %}

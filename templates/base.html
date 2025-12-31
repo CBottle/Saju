@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}사주보기 - AI 명리학 상담{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .saju-pillar {
+            display: inline-block;
+            padding: 1rem;
+            margin: 0.5rem;
+            background: linear-gradient(145deg, #f3f4f6, #e5e7eb);
+            border-radius: 0.5rem;
+            box-shadow: 5px 5px 10px #d1d5db, -5px -5px 10px #ffffff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- 헤더 -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <a href="/" class="text-2xl md:text-3xl font-bold hover:opacity-80 transition">
+                    🔮 사주보기
+                </a>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="/" class="hover:opacity-80 transition">홈</a>
+                    <a href="/input" class="hover:opacity-80 transition">사주보기</a>
+                    <a href="/new" class="hover:opacity-80 transition">새로 보기</a>
+                </nav>
+                <!-- 모바일 메뉴 버튼 -->
+                <button id="mobile-menu-btn" class="md:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- 모바일 메뉴 -->
+            <nav id="mobile-menu" class="hidden md:hidden mt-4 space-y-2">
+                <a href="/" class="block hover:bg-white hover:bg-opacity-20 rounded px-3 py-2 transition">홈</a>
+                <a href="/input" class="block hover:bg-white hover:bg-opacity-20 rounded px-3 py-2 transition">사주보기</a>
+                <a href="/new" class="block hover:bg-white hover:bg-opacity-20 rounded px-3 py-2 transition">새로 보기</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-4 py-8 text-center">
+            <p class="text-sm text-gray-400">
+                © 2024 사주보기. AI 기반 명리학 상담 서비스입니다.
+            </p>
+            <p class="text-xs text-gray-500 mt-2">
+                본 서비스는 참고용이며, 중요한 결정은 전문가와 상담하시기 바랍니다.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // 모바일 메뉴 토글
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

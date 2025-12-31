@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto fade-in">
+    <!-- 히어로 섹션 -->
+    <div class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+            🔮 AI 명리학 사주 상담
+        </h1>
+        <p class="text-lg md:text-xl text-gray-600 mb-8">
+            30년 경력 명리학자의 지혜와 AI 기술의 만남<br>
+            당신의 운명을 밝혀드립니다
+        </p>
+        <a href="/input" class="btn-primary text-white px-8 py-4 rounded-lg text-lg font-semibold inline-block">
+            지금 바로 사주 보기 →
+        </a>
+    </div>
+
+    <!-- 서비스 소개 -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+            <div class="text-4xl mb-3">💪</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">건강운</h3>
+            <p class="text-gray-600 text-sm">
+                체질과 건강 경향을<br>상세히 분석합니다
+            </p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+            <div class="text-4xl mb-3">💼</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">취업/직업운</h3>
+            <p class="text-gray-600 text-sm">
+                적성과 진로를<br>명확히 제시합니다
+            </p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+            <div class="text-4xl mb-3">💕</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">연애운</h3>
+            <p class="text-gray-600 text-sm">
+                사랑의 시기와 스타일을<br>알려드립니다
+            </p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+            <div class="text-4xl mb-3">💒</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">결혼운</h3>
+            <p class="text-gray-600 text-sm">
+                결혼 시기와 배우자를<br>예측합니다
+            </p>
+        </div>
+    </div>
+
+    <!-- 특별 기능 -->
+    <div class="bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl shadow-2xl p-8 md:p-12 text-white text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            💝 특별 서비스: 궁합 분석
+        </h2>
+        <p class="text-lg md:text-xl mb-6 opacity-90">
+            나와 잘 맞는 사람의 띠, 생김새, 성격, 사주까지!<br>
+            이상적인 상대를 구체적으로 알려드립니다
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 text-sm md:text-base">
+            <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">✓ 최적 띠 궁합</span>
+            <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">✓ 이상형 외모</span>
+            <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">✓ 성격 매칭</span>
+            <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">✓ 사주 궁합</span>
+        </div>
+    </div>
+
+    <!-- 신뢰성 -->
+    <div class="bg-white rounded-xl shadow-lg p-8 md:p-10">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6 text-center">
+            왜 저희 서비스인가요?
+        </h2>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="text-center">
+                <div class="text-3xl mb-3">🎓</div>
+                <h4 class="font-bold text-gray-800 mb-2">정통 명리학 기반</h4>
+                <p class="text-gray-600 text-sm">
+                    음양오행, 천간지지 등<br>전통 이론을 충실히 적용
+                </p>
+            </div>
+
+            <div class="text-center">
+                <div class="text-3xl mb-3">🤖</div>
+                <h4 class="font-bold text-gray-800 mb-2">최신 AI 기술</h4>
+                <p class="text-gray-600 text-sm">
+                    Claude/Gemini AI로<br>정확하고 깊이 있는 분석
+                </p>
+            </div>
+
+            <div class="text-center">
+                <div class="text-3xl mb-3">⚖️</div>
+                <h4 class="font-bold text-gray-800 mb-2">중립적 관점</h4>
+                <p class="text-gray-600 text-sm">
+                    과장 없이 객관적이고<br>이성적인 해석 제공
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center">
+            <a href="/input" class="btn-primary text-white px-8 py-3 rounded-lg font-semibold inline-block">
+                지금 시작하기 →
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

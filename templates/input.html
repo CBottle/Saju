@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto fade-in">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-12">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2 text-center">
+            사주 정보 입력
+        </h1>
+        <p class="text-gray-600 text-center mb-8">
+            정확한 분석을 위해 아래 정보를 입력해주세요
+        </p>
+
+        <form action="/analyze" method="post" class="space-y-6">
+            <!-- 이름 -->
+            <div>
+                <label for="name" class="block text-gray-700 font-semibold mb-2">
+                    이름 <span class="text-red-500">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition"
+                    placeholder="홍길동"
+                >
+            </div>
+
+            <!-- 성별 -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">
+                    성별 <span class="text-red-500">*</span>
+                </label>
+                <div class="flex gap-4">
+                    <label class="flex items-center cursor-pointer">
+                        <input type="radio" name="gender" value="남" required class="mr-2">
+                        <span class="text-gray-700">남성</span>
+                    </label>
+                    <label class="flex items-center cursor-pointer">
+                        <input type="radio" name="gender" value="여" required class="mr-2">
+                        <span class="text-gray-700">여성</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 양력/음력 -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">
+                    생일 구분 <span class="text-red-500">*</span>
+                </label>
+                <div class="flex gap-4">
+                    <label class="flex items-center cursor-pointer">
+                        <input type="radio" name="calendar_type" value="solar" required checked class="mr-2">
+                        <span class="text-gray-700">양력</span>
+                    </label>
+                    <label class="flex items-center cursor-pointer">
+                        <input type="radio" name="calendar_type" value="lunar" required class="mr-2">
+                        <span class="text-gray-700">음력</span>
+                    </label>
+                </div>
+                <p class="text-sm text-gray-500 mt-1">
+                    * 음력 선택 시 양력으로 환산됩니다
+                </p>
+            </div>
+
+            <!-- 생년월일 -->
+            <div class="grid grid-cols-3 gap-4">
+                <div>
+                    <label for="birth_year" class="block text-gray-700 font-semibold mb-2">
+                        년 <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                        type="number"
+                        id="birth_year"
+                        name="birth_year"
+                        required
+                        min="1900"
+                        max="2024"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition"
+                        placeholder="1990"
+                    >
+                </div>
+                <div>
+                    <label for="birth_month" class="block text-gray-700 font-semibold mb-2">
+                        월 <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                        type="number"
+                        id="birth_month"
+                        name="birth_month"
+                        required
+                        min="1"
+                        max="12"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition"
+                        placeholder="1"
+                    >
+                </div>
+                <div>
+                    <label for="birth_day" class="block text-gray-700 font-semibold mb-2">
+                        일 <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                        type="number"
+                        id="birth_day"
+                        name="birth_day"
+                        required
+                        min="1"
+                        max="31"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition"
+                        placeholder="1"
+                    >
+                </div>
+            </div>
+
+            <!-- 태어난 시간 -->
+            <div>
+                <label for="birth_hour" class="block text-gray-700 font-semibold mb-2">
+                    태어난 시간 (24시간 형식) <span class="text-red-500">*</span>
+                </label>
+                <input
+                    type="number"
+                    id="birth_hour"
+                    name="birth_hour"
+                    required
+                    min="0"
+                    max="23"
+                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition"
+                    placeholder="14 (오후 2시)"
+                >
+                <p class="text-sm text-gray-500 mt-1">
+                    0~23 사이 숫자로 입력 (예: 오전 9시 = 9, 오후 3시 = 15)
+                </p>
+            </div>
+
+            <!-- 제출 버튼 -->
+            <div class="pt-4">
+                <button
+                    type="submit"
+                    class="w-full btn-primary text-white py-4 rounded-lg text-lg font-bold"
+                >
+                    🔮 내 사주 보기
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-6 p-4 bg-purple-50 rounded-lg">
+            <p class="text-sm text-gray-600 text-center">
+                <strong>💡 Tip:</strong> 정확한 태어난 시간을 모르신다면,<br>
+                부모님께 여쭤보시거나 출생신고서를 확인해보세요.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
